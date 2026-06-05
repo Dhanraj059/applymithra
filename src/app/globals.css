@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #050816;
+}
+
+.floating-card {
+  animation: floatCard 4s ease-in-out infinite;
+}
+
+.floating-delay {
+  animation-delay: 1.2s;
+}
+
+@keyframes floatCard {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.orbit {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+}
+
+.orbit-1 {
+  width: 230px;
+  height: 230px;
+  animation: spinOrbit 8s linear infinite;
+  border-top-color: rgba(168, 85, 247, 0.9);
+}
+
+.orbit-2 {
+  width: 270px;
+  height: 270px;
+  animation: spinOrbitReverse 12s linear infinite;
+  border-right-color: rgba(6, 182, 212, 0.9);
+}
+
+.orbit-3 {
+  width: 310px;
+  height: 310px;
+  animation: pulseOrbit 3s ease-in-out infinite;
+  border-color: rgba(59, 130, 246, 0.18);
+}
+
+@keyframes spinOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulseOrbit {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.35;
+  }
+}
+
+.beam-left,
+.beam-right {
+  position: absolute;
+  top: 50%;
+  height: 3px;
+  width: 28%;
+  overflow: hidden;
+  border-radius: 999px;
+  opacity: 0.9;
+}
+
+.beam-left {
+  left: 18%;
+  background: linear-gradient(90deg, transparent, #06b6d4, #8b5cf6);
+}
+
+.beam-right {
+  right: 18%;
+  background: linear-gradient(90deg, #8b5cf6, #06b6d4, transparent);
+}
+
+.beam-left::after,
+.beam-right::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, white, transparent);
+  animation: beamMove 2.2s linear infinite;
+}
+
+@keyframes beamMove {
+  from {
+    left: -40%;
+  }
+  to {
+    left: 120%;
+  }
+}
+
+.particle {
+  position: absolute;
+  height: 8px;
+  width: 8px;
+  border-radius: 999px;
+  background: #22d3ee;
+  box-shadow: 0 0 20px #22d3ee;
+  opacity: 0.85;
+}
+
+.particle-1 {
+  left: 20%;
+  top: 45%;
+  animation: particleToCenter 3s linear infinite;
+}
+
+.particle-2 {
+  left: 28%;
+  top: 58%;
+  animation: particleToCenter 4s linear infinite;
+}
+
+.particle-3 {
+  right: 22%;
+  top: 42%;
+  animation: particleToCenterRight 3.5s linear infinite;
+}
+
+.particle-4 {
+  right: 30%;
+  top: 60%;
+  animation: particleToCenterRight 4.5s linear infinite;
+}
+
+.particle-5 {
+  left: 48%;
+  top: 22%;
+  animation: verticalParticle 4s ease-in-out infinite;
+}
+
+.particle-6 {
+  left: 52%;
+  bottom: 22%;
+  animation: verticalParticle 5s ease-in-out infinite reverse;
+}
+
+@keyframes particleToCenter {
+  0% {
+    transform: translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(330px) scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes particleToCenterRight {
+  0% {
+    transform: translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-330px) scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes verticalParticle {
+  0% {
+    transform: translateY(0px);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(60px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0px);
+    opacity: 0.2;
+  }
+}
